@@ -1,0 +1,12 @@
+=== Команды сценария А ===
+journalctl -b | grep gr03; sudo dmesg
+sudo vgchange -ay --activationmode degraded gr03
+sudo mount /dev/gr03/lv_mirror /mnt/vol3/
+cat /mnt/vol3/test.txt 
+lsblk
+sudo fdisk /dev/nvme0n9
+sudo pvcreate /dev/nvme0n9p1
+sudo vgextend gr03 /dev/nvme0n9p1
+sudo lvconvert --repair gr03/lv_mirror
+sudo vgreduce --removemissing gr03
+sudo lvs -a -o name,copy_percent,devices gr03
