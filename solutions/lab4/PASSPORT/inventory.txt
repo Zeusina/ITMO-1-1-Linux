@@ -1,0 +1,275 @@
+
+
+=== Формат отчета ===
+v4
+
+=== Дата запуска ===
+Sat Dec  5 21:24:09 MSK 2026
+
+=== Информация о системе ===
+Имя хоста: lab-host
+Текущий пользователь: student
+Название и версия ядра: Linux #1 SMP Debian 6.12.111-1 (2026-09-28) unknown
+Версия операционной системы: Debian GNU/Linux 13 (trixie)
+
+=== Процессор ===
+Модель процессора: -
+Максимальная частота процессора, МГц: -
+Минимальная частота процессора, МГц: -
+Количество логических ядер: 2
+Кэш L1i: -
+Кэш L1d: -
+Кэш L2: -
+Кэш L3: -
+
+=== Память ===
+Объем физической памяти: 1.9Gi
+
+=== Платформа ===
+Модель материнской платы: VBSA
+Версия BIOS: VMW201.00V.25600138.BA64.2607151225
+Дата выпуска BIOS: 07/15/2026
+
+=== Устройства подключенные к шине PCI ===
+00:00.0 Host bridge: VMware Device 1976 (rev 01)
+00:00.7 System peripheral: VMware Virtual Machine Communication Interface (rev 10)
+00:0f.0 VGA compatible controller: VMware SVGA II Adapter (Fusion)
+00:11.0 PCI bridge: VMware PCI bridge (rev 02)
+00:15.0 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:15.1 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:15.2 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:15.3 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:15.4 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:15.5 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:15.6 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:15.7 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:16.0 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:16.1 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:16.2 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:16.3 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:16.4 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:16.5 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:16.6 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:16.7 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:17.0 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:17.1 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:17.2 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:17.3 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:17.4 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:17.5 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:17.6 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:17.7 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:18.0 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:18.1 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:18.2 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:18.3 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:18.4 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:18.5 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:18.6 PCI bridge: VMware PCI Express Root Port (rev 01)
+00:18.7 PCI bridge: VMware PCI Express Root Port (rev 01)
+01:00.0 USB controller: VMware USB1.1 UHCI Controller
+01:01.0 Audio device: VMware HD Audio Controller (rev 09)
+01:02.0 USB controller: VMware USB2 EHCI Controller
+01:03.0 SATA controller: VMware SATA AHCI controller
+02:00.0 Ethernet controller: Intel Corporation 82574L Gigabit Network Connection
+0a:00.0 USB controller: VMware Device 077a
+12:00.0 Non-Volatile memory controller: VMware NVMe SSD Controller
+
+=== Информация о директории ===
+Текущая директория: /home/student/ITMO-1-1-Linux/solutions/lab4
+Содержимое текущей директории:
+PASSPORT
+REPORT.md
+part1-df-info.txt
+part1-disk-info.txt
+part2-tune2fs-outputs.txt
+part4-lvm-disk-info.txt
+part5-fstab.txt
+part6-a.txt
+part6-b.txt
+part6-diff.txt
+script_passport_v4.sh
+tune2fs-outputs.txt
+
+=== Пользователи ===
+Пользователь: root
+UID: 0
+Группы: root
+Последний вход: Nov11/09:45
+Последняя смена пароля: Nov 21, 2026
+
+Пользователь: nobody
+UID: 65534
+Группы: nogroup
+Последний вход: Нет данных
+Последняя смена пароля: Sep 08, 2026
+
+Пользователь: student
+UID: 1000
+Группы: student cdrom floppy sudo audio dip video plugdev users netdev kkp-1
+Последний вход:      11:36
+Последняя смена пароля: Sep 08, 2026
+
+Пользователь: kkp-1
+UID: 1001
+Группы: kkp-1 sudo users
+Последний вход: Nov11/09:46
+Последняя смена пароля: Nov 11, 2026
+
+Пользователь: u1
+UID: 1002
+Группы: u1 project
+Последний вход: Nov24/08:58
+Последняя смена пароля: Nov 11, 2026
+
+Пользователь: u2
+UID: 1003
+Группы: u2 project
+Последний вход: Nov24/08:59
+Последняя смена пароля: Nov 21, 2026
+
+Пользователь: u3
+UID: 1004
+Группы: u3 project
+Последний вход: Нет данных
+Последняя смена пароля: Nov 11, 2026
+
+Пользователь: u4
+UID: 1005
+Группы: u4 sec2
+Последний вход: Nov24/09:16
+Последняя смена пароля: Nov 11, 2026
+
+Пользователь: u5
+UID: 1006
+Группы: u5 sec2
+Последний вход: Нет данных
+Последняя смена пароля: Nov 11, 2026
+
+Пользователь: u6
+UID: 1007
+Группы: u6
+Последний вход: Нет данных
+Последняя смена пароля: Nov 11, 2026
+
+Пользователь: u7
+UID: 1008
+Группы: u7
+Последний вход: Нет данных
+Последняя смена пароля: Nov 11, 2026
+
+
+=== Параметры sshd ===
+permitrootlogin: no Есть в файлах конфига
+33:PermitRootLogin no
+port: 22 Нет в файлах конфига
+logingracetime: 30 Есть в файлах конфига
+35:LoginGraceTime 30
+maxauthtries: 6 Нет в файлах конфига
+passwordauthentication: no Есть в файлах конфига
+59:PasswordAuthentication no
+pubkeyauthentication: yes Нет в файлах конфига
+
+=== Топ-5 процессов по памяти ===
+    PID    PPID USER     %MEM COMMAND
+   1256    1232 student    20.9 /home/student/.vscode-server/cli/servers/Stable-fd90a6deb021003d28f232fd2199a70348aa3d28/server/node --dns-result-order=ipv4first /home/student/.vscode-server/cli/servers/Stable-fd90a6deb021003d28f232fd2199a70348aa3d28/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+   1273    1232 student     8.4 /home/student/.vscode-server/cli/servers/Stable-fd90a6deb021003d28f232fd2199a70348aa3d28/server/node /home/student/.vscode-server/cli/servers/Stable-fd90a6deb021003d28f232fd2199a70348aa3d28/server/out/bootstrap-fork --type=agentHost --logsPath /home/student/.vscode-server/data/logs/20261205T153710 --user-data-dir /home/student/.vscode-server/data --telemetry-level all
+   4251    1256 student     8.3 /home/student/.vscode-server/cli/servers/Stable-fd90a6deb021003d28f232fd2199a70348aa3d28/server/node /home/student/.vscode-server/extensions/mads-hartmann.bash-ide-vscode-1.43.2/out/server.js --node-ipc --clientProcessId=1256
+   1232    1228 student     6.3 /home/student/.vscode-server/cli/servers/Stable-fd90a6deb021003d28f232fd2199a70348aa3d28/server/node /home/student/.vscode-server/cli/servers/Stable-fd90a6deb021003d28f232fd2199a70348aa3d28/server/out/server-main.js --connection-token=remotessh --accept-server-license-terms --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-1dee9d4b-e597-4af7-8dee-c85ae45bbd55
+   1294    1232 student     4.0 /home/student/.vscode-server/cli/servers/Stable-fd90a6deb021003d28f232fd2199a70348aa3d28/server/node /home/student/.vscode-server/cli/servers/Stable-fd90a6deb021003d28f232fd2199a70348aa3d28/server/out/bootstrap-fork --type=ptyHost --logsPath /home/student/.vscode-server/data/logs/20261205T153710
+
+=== Подозрительные учетные записи ===
+Пользователи с пустым паролем:
+Не обнаружены
+
+Пользователи с UID 0 (кроме root):
+Не обнаружены
+
+=== Файлы с suid ===
+4755 root:root /usr/bin/chfn
+4755 root:root /usr/bin/chsh
+4755 root:root /usr/bin/fusermount3
+4755 root:root /usr/bin/gpasswd
+4755 root:root /usr/bin/mount
+4755 root:root /usr/bin/newgrp
+4755 root:root /usr/bin/passwd
+4755 root:root /usr/bin/su
+4755 root:root /usr/bin/sudo
+4755 root:root /usr/bin/umount
+
+=== Диски ===
+
+/dev/nvme0n2 | размер: 2G | сектор, байт: 512 | секторов по 512 байт: 4194304 | модель: VMware Virtual NVMe Disk
+/dev/nvme0n9 | размер: 2G | сектор, байт: 512 | секторов по 512 байт: 4194304 | модель: VMware Virtual NVMe Disk
+/dev/nvme0n4 | размер: 2G | сектор, байт: 512 | секторов по 512 байт: 4194304 | модель: VMware Virtual NVMe Disk
+/dev/nvme0n6 | размер: 2G | сектор, байт: 512 | секторов по 512 байт: 4194304 | модель: VMware Virtual NVMe Disk
+/dev/nvme0n5 | размер: 2G | сектор, байт: 512 | секторов по 512 байт: 4194304 | модель: VMware Virtual NVMe Disk
+/dev/nvme0n1 | размер: 2G | сектор, байт: 512 | секторов по 512 байт: 4194304 | модель: VMware Virtual NVMe Disk
+/dev/nvme0n7 | размер: 2G | сектор, байт: 512 | секторов по 512 байт: 4194304 | модель: VMware Virtual NVMe Disk
+/dev/nvme0n8 | размер: 2G | сектор, байт: 512 | секторов по 512 байт: 4194304 | модель: VMware Virtual NVMe Disk
+/dev/nvme0n3 | размер: 20G | сектор, байт: 512 | секторов по 512 байт: 41943040 | модель: VMware Virtual NVMe Disk
+
+=== Разделы ===
+
+/dev/nvme0n2p1 | диск: /dev/nvme0n2 | размер: 2G | таблица: gpt | PARTUUID: fce464ff-078b-4c45-92aa-fa9429266a8e
+/dev/nvme0n9p1 | диск: /dev/nvme0n9 | размер: 2G | таблица: gpt | PARTUUID: c1e3f7f1-7d5c-4660-b70e-fdbe3b1a4929
+/dev/nvme0n4p1 | диск: /dev/nvme0n4 | размер: 2G | таблица: gpt | PARTUUID: 9066ebdf-6be7-44aa-87c5-549b09e1f62f
+/dev/nvme0n6p1 | диск: /dev/nvme0n6 | размер: 2G | таблица: gpt | PARTUUID: 6141e9e1-b4cd-46af-8d17-1c3acdb7ca90
+/dev/nvme0n5p1 | диск: /dev/nvme0n5 | размер: 2G | таблица: gpt | PARTUUID: 43c3edc7-7b43-4bf9-b00b-6d06c8bae835
+/dev/nvme0n1p1 | диск: /dev/nvme0n1 | размер: 2G | таблица: gpt | PARTUUID: 4d5bab4d-0d14-44bc-9833-c3d0230ea843
+/dev/nvme0n7p1 | диск: /dev/nvme0n7 | размер: 2G | таблица: gpt | PARTUUID: db5c449a-fa1e-44ca-9b5d-79282e1078fb
+/dev/nvme0n8p1 | диск: /dev/nvme0n8 | размер: 2G | таблица: gpt | PARTUUID: 7857caa1-25ad-4f6f-99d1-a6982fcb3b6b
+/dev/nvme0n3p1 | диск: /dev/nvme0n3 | размер: 16M | таблица: gpt | PARTUUID: 9350d10c-fbf4-47fa-9f2c-23b80452f7c7
+/dev/nvme0n3p2 | диск: /dev/nvme0n3 | размер: 967M | таблица: gpt | PARTUUID: dd8c0175-2a4a-4c4e-a170-0a98454cc9b8
+/dev/nvme0n3p3 | диск: /dev/nvme0n3 | размер: 18G | таблица: gpt | PARTUUID: 645168bc-c640-4045-a8d7-da1c3cd84804
+/dev/nvme0n3p4 | диск: /dev/nvme0n3 | размер: 1G | таблица: gpt | PARTUUID: 59a9663c-d00e-4d78-bb4c-b4ac90ce2565
+
+=== Файловые системы ===
+
+/dev/mapper/gr01-lv_linear | тип: ext4 | UUID: 2073ac72-a24f-4bfc-8ecb-f212d2dad787 | метка: — | размер: 3.9G | занято: 804K | использовано: 1%
+/dev/mapper/gr03-lv_mirror | тип: ext4 | UUID: 73810374-a17d-4a12-973f-4beee169ea3b | метка: — | размер: 974M | занято: 284K | использовано: 1%
+/dev/mapper/gr03-lv_mirror | тип: ext4 | UUID: 73810374-a17d-4a12-973f-4beee169ea3b | метка: — | размер: 974M | занято: 284K | использовано: 1%
+/dev/mapper/gr01-lv_linear | тип: ext4 | UUID: 2073ac72-a24f-4bfc-8ecb-f212d2dad787 | метка: — | размер: 3.9G | занято: 804K | использовано: 1%
+/dev/mapper/gr03-lv_mirror | тип: ext4 | UUID: 73810374-a17d-4a12-973f-4beee169ea3b | метка: — | размер: 974M | занято: 284K | использовано: 1%
+/dev/mapper/gr03-lv_mirror | тип: ext4 | UUID: 73810374-a17d-4a12-973f-4beee169ea3b | метка: — | размер: 974M | занято: 284K | использовано: 1%
+/dev/mapper/gr01-lv_linear | тип: ext4 | UUID: 2073ac72-a24f-4bfc-8ecb-f212d2dad787 | метка: — | размер: 3.9G | занято: 804K | использовано: 1%
+/dev/nvme0n1p1 | тип: ext4 | UUID: 36c1c7f9-2088-4772-bf73-ed805870852f | метка: — | размер: 2G | занято: — | использовано: —
+/dev/mapper/gr02-lv_stripe | тип: ext4 | UUID: 5919f66c-00bd-475b-b8c7-0b8710690d51 | метка: — | размер: 3.9G | занято: 1.1M | использовано: 1%
+/dev/mapper/gr02-lv_stripe | тип: ext4 | UUID: 5919f66c-00bd-475b-b8c7-0b8710690d51 | метка: — | размер: 3.9G | занято: 1.1M | использовано: 1%
+/dev/nvme0n3p2 | тип: vfat | UUID: 1D3A-EF19 | метка: — | размер: 967M | занято: 9.6M | использовано: 1%
+/dev/nvme0n3p3 | тип: ext4 | UUID: 0f30f81f-c112-4f4b-bf02-0cf62377ad65 | метка: — | размер: 18G | занято: 5.1G | использовано: 30%
+
+=== Точки монтирования ===
+
+/dev/nvme0n3p3 | / | ext4 | rw,relatime,errors=remount-ro
+/dev/mapper/gr01-lv_linear | /mnt/vol1 | ext4 | rw,relatime
+/dev/mapper/gr02-lv_stripe | /mnt/vol2 | ext4 | rw,relatime,stripe=32
+/dev/nvme0n3p2 | /boot/efi | vfat | rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro
+/dev/mapper/gr03-lv_mirror | /mnt/vol3 | ext4 | rw,relatime
+
+Записи /etc/fstab без соответствующего монтирования:
+/dev/sr0 | /media/cdrom0 | udf,iso9660 | не смонтирована
+
+=== LVM ===
+PV: имя | VG | размер | свободно
+  /dev/nvme0n2p1 | gr01 | <2.00g | 0 
+  /dev/nvme0n4p1 | gr01 | <2.00g | 1020.00m
+  /dev/nvme0n5p1 | gr01 | <2.00g | 1016.00m
+  /dev/nvme0n6p1 | gr03 | <2.00g | 1016.00m
+  /dev/nvme0n7p1 | gr02 | <2.00g | 0 
+  /dev/nvme0n8p1 | gr02 | <2.00g | 0 
+  /dev/nvme0n9p1 | gr03 | <2.00g | 1016.00m
+VG: имя | размер | свободно | PV | LV
+  gr01 | <5.99g | <1.99g | 3 | 1
+  gr02 | 3.99g | 0  | 2 | 1
+  gr03 | 3.99g | 1.98g | 2 | 1
+LV: VG | имя | размер | тип отображения | устройства
+  gr01 | lv_linear | 4.00g | linear | /dev/nvme0n2p1(0)
+  gr01 | lv_linear | 4.00g | linear | /dev/nvme0n5p1(0)
+  gr01 | lv_linear | 4.00g | linear | /dev/nvme0n4p1(0)
+  gr02 | lv_stripe | 3.99g | striped | /dev/nvme0n8p1(0),/dev/nvme0n7p1(0)
+  gr03 | lv_mirror | 1.00g | raid1 | lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  gr03 | [lv_mirror_rimage_0] | 1.00g | linear | /dev/nvme0n6p1(1)
+  gr03 | [lv_mirror_rimage_1] | 1.00g | linear | /dev/nvme0n9p1(1)
+  gr03 | [lv_mirror_rmeta_0] | 4.00m | linear | /dev/nvme0n6p1(0)
+  gr03 | [lv_mirror_rmeta_1] | 4.00m | linear | /dev/nvme0n9p1(0)

@@ -1,0 +1,183 @@
+=== lsblk ===
+NAME                         SIZE TYPE FSTYPE      MOUNTPOINTS
+nvme0n2                        2G disk             
+└─nvme0n2p1                    2G part LVM2_member 
+  └─gr01-lv_linear             4G lvm  ext4        /mnt/vol1
+nvme0n9                        2G disk             
+└─nvme0n9p1                    2G part LVM2_member 
+  ├─gr03-lv_mirror_rmeta_1     4M lvm              
+  │ └─gr03-lv_mirror           1G lvm  ext4        /mnt/vol3
+  └─gr03-lv_mirror_rimage_1    1G lvm              
+    └─gr03-lv_mirror           1G lvm  ext4        /mnt/vol3
+nvme0n4                        2G disk             
+└─nvme0n4p1                    2G part LVM2_member 
+  └─gr01-lv_linear             4G lvm  ext4        /mnt/vol1
+nvme0n6                        2G disk             
+└─nvme0n6p1                    2G part LVM2_member 
+  ├─gr03-lv_mirror_rmeta_0     4M lvm              
+  │ └─gr03-lv_mirror           1G lvm  ext4        /mnt/vol3
+  └─gr03-lv_mirror_rimage_0    1G lvm              
+    └─gr03-lv_mirror           1G lvm  ext4        /mnt/vol3
+nvme0n5                        2G disk             
+└─nvme0n5p1                    2G part LVM2_member 
+nvme0n1                        2G disk             
+└─nvme0n1p1                    2G part ext4        /mnt/disk1
+nvme0n7                        2G disk             
+└─nvme0n7p1                    2G part LVM2_member 
+  └─gr02-lv_stripe             4G lvm  ext4        /mnt/vol2
+nvme0n8                        2G disk             
+└─nvme0n8p1                    2G part LVM2_member 
+  └─gr02-lv_stripe             4G lvm  ext4        /mnt/vol2
+nvme0n3                       20G disk             
+├─nvme0n3p1                   16M part             
+├─nvme0n3p2                  967M part vfat        /boot/efi
+├─nvme0n3p3                   18G part ext4        /
+└─nvme0n3p4                    1G part swap        [SWAP]
+
+=== Физические тома ===
+  PV             VG   Fmt  Attr PSize  PFree   
+  /dev/nvme0n2p1 gr01 lvm2 a--  <2,00g       0 
+  /dev/nvme0n4p1 gr01 lvm2 a--  <2,00g 1020,00m
+  /dev/nvme0n5p1      lvm2 a--  <2,00g   <2,00g
+  /dev/nvme0n6p1 gr03 lvm2 a--  <2,00g 1016,00m
+  /dev/nvme0n7p1 gr02 lvm2 a--  <2,00g       0 
+  /dev/nvme0n8p1 gr02 lvm2 a--  <2,00g       0 
+  /dev/nvme0n9p1 gr03 lvm2 a--  <2,00g 1016,00m
+
+=== Группы томов ===
+  VG   #PV #LV #SN Attr   VSize  VFree 
+  gr01   3   1   0 wz--n- <5,99g <1,99g
+  gr02   2   1   0 wz--n-  3,99g     0 
+  gr03   2   1   0 wz--n-  3,99g  1,98g
+  --- Volume group ---
+  VG Name               gr01
+  System ID             
+  Format                lvm2
+  Metadata Areas        3
+  Metadata Sequence No  8
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               1
+  Max PV                0
+  Cur PV                3
+  Act PV                3
+  VG Size               <5,99 GiB
+  PE Size               4,00 MiB
+  Total PE              1533
+  Alloc PE / Size       1024 / 4,00 GiB
+  Free  PE / Size       509 / <1,99 GiB
+  VG UUID               qD1GvT-IbIB-bPw8-dN6v-JfD1-q2wV-Yrgcm5
+   
+  --- Volume group ---
+  VG Name               gr02
+  System ID             
+  Format                lvm2
+  Metadata Areas        2
+  Metadata Sequence No  4
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               1
+  Max PV                0
+  Cur PV                2
+  Act PV                2
+  VG Size               3,99 GiB
+  PE Size               4,00 MiB
+  Total PE              1022
+  Alloc PE / Size       1022 / 3,99 GiB
+  Free  PE / Size       0 / 0   
+  VG UUID               sVzOIn-NniS-V6l0-rtrg-OI1w-mxiv-OGTu6q
+   
+  --- Volume group ---
+  VG Name               gr03
+  System ID             
+  Format                lvm2
+  Metadata Areas        2
+  Metadata Sequence No  7
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               1
+  Max PV                0
+  Cur PV                2
+  Act PV                2
+  VG Size               3,99 GiB
+  PE Size               4,00 MiB
+  Total PE              1022
+  Alloc PE / Size       514 / <2,01 GiB
+  Free  PE / Size       508 / 1,98 GiB
+  VG UUID               8lRM80-Dlo9-7is3-CGIR-zl9W-xpJi-baiQhG
+   
+
+=== Логические тома и устройства ===
+  VG   LV                   LSize Type    Cpy%Sync Devices                                    
+  gr01 lv_linear            4,00g linear           /dev/nvme0n2p1(0)                                                   
+  gr01 lv_linear            4,00g linear           /dev/nvme0n4p1(0)                          
+  gr02 lv_stripe            3,99g striped          /dev/nvme0n8p1(0),/dev/nvme0n7p1(0)        
+  gr03 lv_mirror            1,00g raid1   100,00   lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  gr03 [lv_mirror_rimage_0] 1,00g linear           /dev/nvme0n6p1(1)                          
+  gr03 [lv_mirror_rimage_1] 1,00g linear           /dev/nvme0n9p1(1)                          
+  gr03 [lv_mirror_rmeta_0]  4,00m linear           /dev/nvme0n6p1(0)                          
+  gr03 [lv_mirror_rmeta_1]  4,00m linear           /dev/nvme0n9p1(0)                          
+  --- Logical volume ---
+  LV Path                /dev/gr02/lv_stripe
+  LV Name                lv_stripe
+  VG Name                gr02
+  LV UUID                Wj06GI-Yft1-qO0I-8T95-ZbBD-EnKP-Solpnw
+  LV Write Access        read/write
+  LV Creation host, time lab-host, 2026-12-05 14:08:38 +0300
+  LV Status              available
+  # open                 1
+  LV Size                3,99 GiB
+  Current LE             1022
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     512
+  Block device           254:0
+   
+  --- Logical volume ---
+  LV Path                /dev/gr03/lv_mirror
+  LV Name                lv_mirror
+  VG Name                gr03
+  LV UUID                yCB76I-2S4o-CMCd-QlFL-GaJ3-JMmF-7Z4BAa
+  LV Write Access        read/write
+  LV Creation host, time lab-host, 2026-12-05 14:14:40 +0300
+  LV Status              available
+  # open                 1
+  LV Size                1,00 GiB
+  Current LE             256
+  Mirrored volumes       2
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     256
+  Block device           254:8
+   
+  --- Logical volume ---
+  LV Path                /dev/gr01/lv_linear
+  LV Name                lv_linear
+  VG Name                gr01
+  LV UUID                6YzwrI-4hMH-Beca-8Tdn-SHkZ-uM7G-yVMcKk
+  LV Write Access        read/write
+  LV Creation host, time lab-host, 2026-12-05 13:55:39 +0300
+  LV Status              available
+  # open                 1
+  LV Size                4,00 GiB
+  Current LE             1024
+  Segments               3
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     256
+  Block device           254:1
+   
+
+=== Файловые системы ===
+Файловая система           Тип  Размер Использовано  Дост Использовано% Cмонтировано в
+/dev/mapper/gr01-lv_linear ext4   3,9G         804K  3,7G            1% /mnt/vol1
+/dev/mapper/gr02-lv_stripe ext4   3,9G         1,1M  3,7G            1% /mnt/vol2
+/dev/mapper/gr03-lv_mirror ext4   974M         284K  906M            1% /mnt/vol3

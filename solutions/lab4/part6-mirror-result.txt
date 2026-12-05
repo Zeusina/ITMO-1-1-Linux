@@ -1,0 +1,24 @@
+=== Физические тома ===
+  PV             VG   Fmt  Attr PSize  PFree   
+  /dev/nvme0n2p1 gr01 lvm2 a--  <2,00g       0 
+  /dev/nvme0n4p1 gr01 lvm2 a--  <2,00g 1020,00m
+  /dev/nvme0n5p1 gr01 lvm2 a--  <2,00g 1016,00m
+  /dev/nvme0n6p1 gr03 lvm2 a--  <2,00g 1016,00m
+  /dev/nvme0n7p1 gr02 lvm2 a--  <2,00g       0 
+  /dev/nvme0n8p1 gr02 lvm2 a--  <2,00g       0 
+  /dev/nvme0n9p1 gr03 lvm2 a--  <2,00g 1016,00m
+
+=== Группа gr03 ===
+  VG   #PV #LV #SN Attr   VSize VFree
+  gr03   2   1   0 wz--n- 3,99g 1,98g
+
+=== Зеркало и синхронизация ===
+  LV                   Cpy%Sync Devices                                    
+  lv_mirror            100,00   lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  [lv_mirror_rimage_0]          /dev/nvme0n6p1(1)                          
+  [lv_mirror_rimage_1]          /dev/nvme0n9p1(1)                          
+  [lv_mirror_rmeta_0]           /dev/nvme0n6p1(0)                          
+  [lv_mirror_rmeta_1]           /dev/nvme0n9p1(0)                          
+
+=== Проверка файла ===
+Test mirror

@@ -1,0 +1,7 @@
+=== Команды сценария Б ===
+sudo lvcreate -s -n snap1 -L 1G gr01/lv_linear
+sudo mkdir /mnt/snap
+sudo mount /dev/gr01/snap1 /mnt/snap/ -o ro
+diff /mnt/snap/live.txt /mnt/vol1/live.txt | wc -l
+sudo umount /mnt/snap
+sudo lvremove gr01/snap1

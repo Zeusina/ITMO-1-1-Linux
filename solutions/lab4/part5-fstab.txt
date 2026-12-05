@@ -1,0 +1,23 @@
+=== Содержимое /etc/fstab ===
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# systemd generates mount units based on this file, see systemd.mount(5).
+# Please run 'systemctl daemon-reload' after making changes here.
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/nvme0n1p3 during installation
+UUID=0f30f81f-c112-4f4b-bf02-0cf62377ad65 /               ext4    errors=remount-ro 0       1
+# /boot/efi was on /dev/nvme0n1p2 during installation
+UUID=1D3A-EF19  /boot/efi       vfat    umask=0077      0       1
+# swap was on /dev/nvme0n1p4 during installation
+UUID=262b4406-8a77-4a73-b810-cc691fe5c6f3 none            swap    sw              0       0
+/dev/sr0        /media/cdrom0   udf,iso9660 user,noauto     0       0
+
+# lab
+/dev/mapper/gr01-lv_linear /mnt/vol1 ext4 rw,relatime,nofail 0 0
+/dev/mapper/gr02-lv_stripe /mnt/vol2 ext4 rw,relatime,stripe=32,nofail 0 0
+/dev/mapper/gr03-lv_mirror /mnt/vol3 ext4 rw,relatime,nofail 0 0

@@ -1,0 +1,14 @@
+=== Точки монтирования ===
+TARGET    SOURCE                     FSTYPE OPTIONS
+/mnt/vol1 /dev/mapper/gr01-lv_linear ext4   rw,relatime
+TARGET    SOURCE                     FSTYPE OPTIONS
+/mnt/vol2 /dev/mapper/gr02-lv_stripe ext4   rw,relatime,stripe=32
+TARGET    SOURCE                     FSTYPE OPTIONS
+/mnt/vol3 /dev/mapper/gr03-lv_mirror ext4   rw,relatime
+
+=== Проверка fstab ===
+
+0 parse errors, 0 errors, 2 warnings
+/media/cdrom0
+   [W] unreachable source: /dev/sr0: Нет такого файла или каталога
+   [W] cannot detect on-disk filesystem type (Нет такого файла или каталога)
