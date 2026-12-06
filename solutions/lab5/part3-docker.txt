@@ -1,0 +1,84 @@
+=== Запуск исходного контейнера ===
+Unable to find image 'ubuntu:24.04' locally
+24.04: Pulling from library/ubuntu
+Digest: sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+Status: Downloaded newer image for ubuntu:24.04
+0c438c78213468f2437a3539ac48df969041e3187b3936831e05fcf5eb11fc47
+=== Установка nano ===
+Get:1 http://ports.ubuntu.com/ubuntu-ports noble InRelease [256 kB]
+Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates InRelease [126 kB]
+Get:3 http://ports.ubuntu.com/ubuntu-ports noble-backports InRelease [126 kB]
+Get:4 http://ports.ubuntu.com/ubuntu-ports noble-security InRelease [126 kB]
+Get:5 http://ports.ubuntu.com/ubuntu-ports noble/multiverse arm64 Packages [274 kB]
+Get:6 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 Packages [1776 kB]
+Get:7 http://ports.ubuntu.com/ubuntu-ports noble/restricted arm64 Packages [113 kB]
+Get:8 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 Packages [19.0 MB]
+=== Создание образа через commit ===
+sha256:2d891d601f1e324bd7126e8b210945dd42fa1fed164034cf1fa57fa7bef3aa1f
+
+
+=== Сборка образа из Dockerfile ===
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 276B done
+#1 WARN: JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 5)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+#4 resolve docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 done
+#4 DONE 0.0s
+
+#5 [2/2] RUN apt update && apt install -y nano iputils-ping && rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 exporting to image
+#6 exporting layers done
+#6 exporting manifest sha256:1b16916e97d2dc20d06894f9ff2ad6edff0b858415325cdd0b4195c740e77db8 done
+#6 exporting config sha256:d1428288bd07e7c3328f5bcbb1c48014abf02aeda23b523445d344420a66681a done
+#6 exporting attestation manifest sha256:35a9e597cde47ad6ea52d783176befff3e8707126a1f2be28d3a034cca353934 done
+#6 exporting manifest list sha256:ef4aa8b16af79360fe4e760b5d15c1ce26b0e8334d953d6c1421ad406a6dd6ef done
+#6 naming to docker.io/library/lab5-art-dockerfile:1.0 done
+#6 unpacking to docker.io/library/lab5-art-dockerfile:1.0 done
+#6 DONE 0.0s
+
+
+=== Список образов ===
+IMAGE                         ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest            1e4c05b897a7       22.6kB         10.3kB        
+lab5-art-commit:1.0           2d891d601f1e        170MB         43.5MB        
+lab5-art-dockerfile:1.0       ef4aa8b16af7        143MB         29.6MB        
+my-ubuntu:1.0                 4bc7c32c078e        143MB         29.6MB        
+mysql:8.0                     7dcddc01f13b       1.09GB          245MB        
+nginx:latest                  6a3df739b631        261MB         65.1MB   U    
+ubuntu:24.04                  168a88cc61bd        141MB         30.9MB   U    
+ubuntu:latest                 a8417def3fc3        181MB         44.9MB        
+wordpress:6.8-php8.3-apache   30bff39330d1       1.06GB          263MB        
+
+
+=== История образа commit ===
+IMAGE          CREATED                  CREATED BY                                      SIZE      COMMENT
+2d891d601f1e   Less than a second ago   /bin/bash                                       16MB      
+168a88cc61bd   13 days ago              /bin/sh -c #(nop)  CMD ["/bin/bash"]            0B        
+<missing>      13 days ago              /bin/sh -c #(nop) ADD file:5d9d432b7493eecc3…   110MB     
+<missing>      13 days ago              /bin/sh -c #(nop)  LABEL org.opencontainers.…   0B        
+<missing>      13 days ago              /bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH     0B        
+<missing>      13 days ago              /bin/sh -c #(nop)  ARG RELEASE                  0B        
+
+
+=== История образа Dockerfile ===
+IMAGE          CREATED       CREATED BY                                      SIZE      COMMENT
+ef4aa8b16af7   4 hours ago   CMD ["/bin/sh" "-c" "bash # Используем CMD д…   0B        buildkit.dockerfile.v0
+<missing>      4 hours ago   RUN /bin/sh -c apt update && apt install -y …   2.78MB    buildkit.dockerfile.v0
+<missing>      13 days ago   /bin/sh -c #(nop)  CMD ["/bin/bash"]            0B        
+<missing>      13 days ago   /bin/sh -c #(nop) ADD file:5d9d432b7493eecc3…   110MB     
+<missing>      13 days ago   /bin/sh -c #(nop)  LABEL org.opencontainers.…   0B        
+<missing>      13 days ago   /bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH     0B        
+<missing>      13 days ago   /bin/sh -c #(nop)  ARG RELEASE                  0B        

@@ -1,0 +1,8 @@
+
+
+=== Лог запусков ===
+Команда: cat PASSPORT/log/report.log
+Скрипт был запущен в: Sun Dec  6 16:00:57 MSK 2026 | Версия отчета: v5 | Отчет: PASSPORT/inventory.txt
+Скрипт был запущен в: Sun Dec  6 16:05:31 MSK 2026 | Версия отчета: v5 | Отчет: PASSPORT/inventory.txt
+Скрипт был запущен в: Sun Dec  6 16:05:33 MSK 2026 | Версия отчета: v5 | Отчет: PASSPORT/inventory.txt
+Скрипт был запущен в: Sun Dec  6 16:46:59 MSK 2026 | Версия отчета: v5 | Отчет: inventory-docker-stopped.txt

@@ -1,0 +1,39 @@
+
+=== Имя машины ===
+Команда: hostname
+lab-host
+
+=== Все контейнеры до проверки ===
+Команда: sudo docker ps -a
+CONTAINER ID   IMAGE          COMMAND                  CREATED          STATUS                       PORTS     NAMES
+0c438c782134   ubuntu:24.04   "/bin/bash"              35 minutes ago   Exited (137) 7 seconds ago             lab5-art-base
+0e3732ab5f64   nginx          "/docker-entrypoint.…"   36 minutes ago   Exited (0) 17 seconds ago              lab5-art-web3
+82d0b07b0b04   nginx          "/docker-entrypoint.…"   36 minutes ago   Exited (0) 17 seconds ago              lab5-art-web2
+706096c3cfb9   nginx          "/docker-entrypoint.…"   36 minutes ago   Exited (0) 36 minutes ago              lab5-art-web1
+
+=== Создание тестового контейнера ===
+Команда: sudo docker create --name lab5-art-16446-confirm nginx
+6d00510bea46e8685fb2cc2ee2ff40c8729d663c3292b62ad01ffb2500178f29
+
+=== Неверный ввод ===
+CANCELED
+
+=== Контейнеры после неверного ввода ===
+Команда: sudo docker ps -a
+CONTAINER ID   IMAGE          COMMAND                  CREATED                  STATUS                       PORTS     NAMES
+6d00510bea46   nginx          "/docker-entrypoint.…"   Less than a second ago   Created                                lab5-art-16446-confirm
+0c438c782134   ubuntu:24.04   "/bin/bash"              35 minutes ago           Exited (137) 7 seconds ago             lab5-art-base
+0e3732ab5f64   nginx          "/docker-entrypoint.…"   36 minutes ago           Exited (0) 17 seconds ago              lab5-art-web3
+82d0b07b0b04   nginx          "/docker-entrypoint.…"   36 minutes ago           Exited (0) 17 seconds ago              lab5-art-web2
+706096c3cfb9   nginx          "/docker-entrypoint.…"   36 minutes ago           Exited (0) 36 minutes ago              lab5-art-web1
+
+=== Верный ввод ===
+6d00510bea46
+0c438c782134
+0e3732ab5f64
+82d0b07b0b04
+706096c3cfb9
+
+=== Контейнеры после удаления ===
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+

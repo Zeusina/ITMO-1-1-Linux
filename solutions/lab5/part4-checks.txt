@@ -1,0 +1,188 @@
+
+=== Запуск контейнера с bind mount ===
+Команда: sudo docker run -d --name lab5-art-16446-bind -v /home/student/ITMO-1-1-Linux/solutions/lab5/artifacts-20261206-164603-16446/bind:/app ubuntu:24.04 sleep infinity
+72ddf5330a68e48dad3dadb7b1d04b23f0e4d125fcd68f68af82a52fc377ef16
+
+=== Файл хоста внутри контейнера ===
+Команда: sudo docker exec lab5-art-16446-bind cat /app/host.txt
+Файл с хоста
+
+=== Создание файла внутри контейнера ===
+Команда: sudo docker exec lab5-art-16446-bind sh -c echo\ \"Файл\ из\ контейнера\"\ \>\ /app/container.txt
+
+=== Файлы bind mount на хосте ===
+Команда: ls -l /home/student/ITMO-1-1-Linux/solutions/lab5/artifacts-20261206-164603-16446/bind
+итого 8
+-rw-r--r-- 1 root  root  35 дек  6 16:46 container.txt
+-rw-rw-r-- 1 student student 23 дек  6 16:46 host.txt
+
+=== Копирование в контейнер ===
+Команда: sudo docker cp /home/student/ITMO-1-1-Linux/solutions/lab5/artifacts-20261206-164603-16446/bind/host.txt lab5-art-16446-bind:/tmp/copied.txt
+
+=== Копирование из контейнера ===
+Команда: sudo docker cp lab5-art-16446-bind:/tmp/copied.txt /home/student/ITMO-1-1-Linux/solutions/lab5/artifacts-20261206-164603-16446/bind/copied-back.txt
+
+=== Проверка скопированного файла ===
+Команда: cat /home/student/ITMO-1-1-Linux/solutions/lab5/artifacts-20261206-164603-16446/bind/copied-back.txt
+Файл с хоста
+
+=== Создание именованного тома ===
+Команда: sudo docker volume create lab5-art-16446-volume
+lab5-art-16446-volume
+
+=== Запуск контейнера с томом ===
+Команда: sudo docker run -d --name lab5-art-16446-vol -v lab5-art-16446-volume:/data ubuntu:24.04 sleep infinity
+501d7dc014c0d43b079f94b3854bd5450bec0efdb17ff09af9c44cbe00556be5
+
+=== Запись в том ===
+Команда: sudo docker exec lab5-art-16446-vol sh -c echo\ \"Данные\ тома\"\ \>\ /data/test.txt
+
+=== Удаление контейнера с томом ===
+Команда: sudo docker rm -f lab5-art-16446-vol
+lab5-art-16446-vol
+
+=== Проверка сохранности тома в новом контейнере ===
+Команда: sudo docker run --rm -v lab5-art-16446-volume:/data ubuntu:24.04 cat /data/test.txt
+Данные тома
+
+=== Список томов ===
+Команда: sudo docker volume ls
+DRIVER    VOLUME NAME
+local     816896f0ece2123130bb5066b4b280bef6f9b763da56e4f21931a711ce9d0724
+local     ef8638794371b5072a479fa68b8509b5f1e9adf68a7f5766c8445d65c19ad817
+local     lab5-art-16446-volume
+
+=== Свойства тома ===
+Команда: sudo docker volume inspect lab5-art-16446-volume
+[
+    {
+        "CreatedAt": "2026-12-06T16:46:28+03:00",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/lab5-art-16446-volume/_data",
+        "Name": "lab5-art-16446-volume",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+
+=== Запуск nginx с публикацией порта 8081 ===
+Команда: sudo docker run -d --name lab5-art-16446-port -p 8081:80 nginx
+cd75bb3d3589a80b0ab601df49527b73db8f99efc4728a1535759e06f131637c
+
+=== HTTP-ответ nginx ===
+Команда: curl -I http://localhost:8081
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0   896    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Sun, 06 Dec 2026 13:46:28 GMT
+Content-Type: text/html
+Content-Length: 896
+Last-Modified: Thu, 19 Nov 2026 16:56:13 GMT
+Connection: keep-alive
+ETag: "6aff2a2d-380"
+Accept-Ranges: bytes
+
+
+=== Прослушиваемые порты ===
+Команда: sudo ss -ltnp
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                   
+LISTEN 0      128          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=949,fd=6))            
+LISTEN 0      511        127.0.0.1:30712      0.0.0.0:*    users:(("MainThread",pid=1363,fd=31))    
+LISTEN 0      511        127.0.0.1:37691      0.0.0.0:*    users:(("MainThread",pid=1363,fd=29))    
+LISTEN 0      128        127.0.0.1:44903      0.0.0.0:*    users:(("code-fd90a6deb0",pid=9591,fd=9))
+LISTEN 0      4096         0.0.0.0:8081       0.0.0.0:*    users:(("docker-proxy",pid=18355,fd=8))  
+LISTEN 0      128             [::]:22            [::]:*    users:(("sshd",pid=949,fd=7))            
+LISTEN 0      4096            [::]:8081          [::]:*    users:(("docker-proxy",pid=18360,fd=8))  
+
+=== Создание пользовательской сети ===
+Команда: sudo docker network create lab5-art-16446-net
+00de123696bb51eccc48eff696d0970df5c08972260fbd2e2cbe64971cfae887
+
+=== Запуск первого контейнера в сети ===
+Команда: sudo docker run -dit --name lab5-art-16446-u1 --network lab5-art-16446-net my-ubuntu:1.0
+8d7193a6b768cc3ef2e99979b8c24aa9cbdb60de391a90d9c528b3b81915a840
+
+=== Запуск второго контейнера в сети ===
+Команда: sudo docker run -dit --name lab5-art-16446-u2 --network lab5-art-16446-net my-ubuntu:1.0
+62b734770a7652d9354add4ab864e83637c05a3b1a81f08932f54bdf02a5ec27
+
+=== Проверка связи по имени ===
+Команда: sudo docker exec lab5-art-16446-u1 ping -c 2 lab5-art-16446-u2
+PING lab5-art-16446-u2 (172.19.0.3) 56(84) bytes of data.
+64 bytes from lab5-art-16446-u2.lab5-art-16446-net (172.19.0.3): icmp_seq=1 ttl=64 time=0.023 ms
+64 bytes from lab5-art-16446-u2.lab5-art-16446-net (172.19.0.3): icmp_seq=2 ttl=64 time=0.058 ms
+
+--- lab5-art-16446-u2 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1009ms
+rtt min/avg/max/mdev = 0.023/0.040/0.058/0.017 ms
+
+=== Список сетей ===
+Команда: sudo docker network ls
+NETWORK ID     NAME                 DRIVER    SCOPE
+41c1c0d0ba91   bridge               bridge    local
+82cabffdeb21   host                 host      local
+00de123696bb   lab5-art-16446-net   bridge    local
+fc901e147e7d   none                 null      local
+79c8435d888e   wp_net               bridge    local
+
+=== Свойства пользовательской сети ===
+Команда: sudo docker network inspect lab5-art-16446-net
+[
+    {
+        "Name": "lab5-art-16446-net",
+        "Id": "00de123696bb51eccc48eff696d0970df5c08972260fbd2e2cbe64971cfae887",
+        "Created": "2026-12-06T16:46:28.854873235+03:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.19.0.0/16",
+                    "Gateway": "172.19.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {
+            "62b734770a7652d9354add4ab864e83637c05a3b1a81f08932f54bdf02a5ec27": {
+                "Name": "lab5-art-16446-u2",
+                "EndpointID": "36542a913244ae773fe3644451a517027766f9d25220da171a5f32b9955fd72f",
+                "MacAddress": "3e:a5:85:db:0e:05",
+                "IPv4Address": "172.19.0.3/16",
+                "IPv6Address": ""
+            },
+            "8d7193a6b768cc3ef2e99979b8c24aa9cbdb60de391a90d9c528b3b81915a840": {
+                "Name": "lab5-art-16446-u1",
+                "EndpointID": "736763e5bc3a7b56cbe21f1b5bb63e11a075cdcaa7f52088d23e3eff7cb15ff0",
+                "MacAddress": "52:59:1a:d1:46:1c",
+                "IPv4Address": "172.19.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.19.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    }
+]

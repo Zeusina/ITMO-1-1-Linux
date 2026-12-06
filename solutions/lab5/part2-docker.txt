@@ -1,0 +1,46 @@
+=== Контейнер в состоянии created ===
+706096c3cfb9c552d6e31bfebdbc8c23510b812bd075d776575a446d8d2ff97b
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES # ps
+CONTAINER ID   IMAGE     COMMAND                  CREATED                  STATUS    PORTS     NAMES # ps -aarch64
+706096c3cfb9   nginx     "/docker-entrypoint.…"   Less than a second ago   Created             lab5-art-web1
+=== Контейнер в состоянии running ===
+lab5-art-web1
+CONTAINER ID   IMAGE     COMMAND                  CREATED                  STATUS                  PORTS     NAMES # ps
+706096c3cfb9   nginx     "/docker-entrypoint.…"   Less than a second ago   Up Less than a second   80/tcp    lab5-art-web1
+CONTAINER ID   IMAGE     COMMAND                  CREATED                  STATUS                  PORTS     NAMES # ps -a
+706096c3cfb9   nginx     "/docker-entrypoint.…"   Less than a second ago   Up Less than a second   80/tcp    lab5-art-web1
+=== Контейнер в состоянии exited ===
+lab5-art-web1
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES # ps
+CONTAINER ID   IMAGE     COMMAND                  CREATED                  STATUS                              PORTS     NAMES # ps -a
+706096c3cfb9   nginx     "/docker-entrypoint.…"   Less than a second ago   Exited (0) Less than a second ago             lab5-art-web1
+=== Запуск контейнеров для проверки ===
+82d0b07b0b0491cc0bcdc0702d6409754753dcd8e61ff559b2b121ae9c9cfbcc
+0e3732ab5f647961865c146439f17718afdc5ac395259f77ef75795e39d7de52
+=== Процессы контейнера ===
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                15656               15632               0                   16:10               ?                   00:00:00            nginx: master process nginx -g daemon off;
+101                 15703               15656               0                   16:10               ?                   00:00:00            nginx: worker process
+101                 15704               15656               0                   16:10               ?                   00:00:00            nginx: worker process
+=== Процессы nginx на хосте ===
+root       15656   15632  0 16:10 ?        00:00:00 nginx: master process nginx -g daemon off;
+101        15703   15656  0 16:10 ?        00:00:00 nginx: worker process
+101        15704   15656  0 16:10 ?        00:00:00 nginx: worker process
+root       15746   15721  0 16:10 ?        00:00:00 nginx: master process nginx -g daemon off;
+101        15796   15746  0 16:10 ?        00:00:00 nginx: worker process
+101        15797   15746  0 16:10 ?        00:00:00 nginx: worker process
+=== PID главного процесса контейнера ===
+15656
+=== Соответствие PID ===
+NSpid:	15656	1
+=== Цепочка родительских процессов ===
+systemd(1)---containerd-shim(15632)---nginx(15656)-+-nginx(15703)
+                                                   `-nginx(15704)
+=== Статистика контейнеров ===
+CONTAINER ID   NAME            CPU %     MEM USAGE / LIMIT     MEM %     NET I/O       BLOCK I/O     PIDS
+82d0b07b0b04   lab5-art-web2   0.00%     3.262MiB / 1.921GiB   0.17%     570B / 84B    0B / 12.3kB   3
+0e3732ab5f64   lab5-art-web3   0.00%     3.266MiB / 256MiB     1.28%     710B / 126B   0B / 8.19kB   3
+=== Ограничения и сеть web3 ===
+            "Memory": 268435456,
+            "NanoCpus": 500000000,
+                    "IPAddress": "172.17.0.3",
