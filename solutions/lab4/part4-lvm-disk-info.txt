@@ -1,0 +1,94 @@
+=== lsblk ===
+NAME                        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+nvme0n2                     259:0    0    2G  0 disk 
+└─nvme0n2p1                 259:1    0    2G  0 part 
+nvme0n5                     259:2    0    2G  0 disk 
+└─nvme0n5p1                 259:17   0    2G  0 part 
+  └─gr02-lv_stripe          254:1    0    4G  0 lvm  /mnt/vol2
+nvme0n4                     259:3    0    2G  0 disk 
+└─nvme0n4p1                 259:15   0    2G  0 part 
+  └─gr01-lv_linear          254:0    0    4G  0 lvm  /mnt/vol1
+nvme0n6                     259:4    0    2G  0 disk 
+└─nvme0n6p1                 259:18   0    2G  0 part 
+  └─gr02-lv_stripe          254:1    0    4G  0 lvm  /mnt/vol2
+nvme0n8                     259:5    0    2G  0 disk 
+└─nvme0n8p1                 259:20   0    2G  0 part 
+  ├─gr03-lv_mirror_rmeta_1  254:4    0    4M  0 lvm  
+  │ └─gr03-lv_mirror        254:6    0    1G  0 lvm  /mnt/vol3
+  └─gr03-lv_mirror_rimage_1 254:5    0    1G  0 lvm  
+    └─gr03-lv_mirror        254:6    0    1G  0 lvm  /mnt/vol3
+nvme0n9                     259:6    0    2G  0 disk 
+└─nvme0n9p1                 259:16   0    2G  0 part 
+nvme0n7                     259:7    0    2G  0 disk 
+└─nvme0n7p1                 259:19   0    2G  0 part 
+  ├─gr03-lv_mirror_rmeta_0  254:2    0    4M  0 lvm  
+  │ └─gr03-lv_mirror        254:6    0    1G  0 lvm  /mnt/vol3
+  └─gr03-lv_mirror_rimage_0 254:3    0    1G  0 lvm  
+    └─gr03-lv_mirror        254:6    0    1G  0 lvm  /mnt/vol3
+nvme0n3                     259:8    0    2G  0 disk 
+└─nvme0n3p1                 259:14   0    2G  0 part 
+  └─gr01-lv_linear          254:0    0    4G  0 lvm  /mnt/vol1
+nvme0n1                     259:9    0   20G  0 disk 
+├─nvme0n1p1                 259:10   0   16M  0 part 
+├─nvme0n1p2                 259:11   0  967M  0 part /boot/efi
+├─nvme0n1p3                 259:12   0   18G  0 part /
+└─nvme0n1p4                 259:13   0    1G  0 part [SWAP]
+
+=== lvs ===
+  LV        VG   Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  lv_linear gr01 -wi-ao---- 3,00g                                                    
+  lv_stripe gr02 -wi-ao---- 3,99g                                                    
+  lv_mirror gr03 rwi-aor--- 1,00g                                    100,00          
+
+=== df -h /mnt/vol1 ===
+Файловая система           Размер Использовано  Дост Использовано% Cмонтировано в
+/dev/mapper/gr01-lv_linear   2,9G         792K  2,8G            1% /mnt/vol1
+
+=== После изменения тома ===
+
+=== lsblk ===
+NAME                        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+nvme0n2                     259:0    0    2G  0 disk 
+└─nvme0n2p1                 259:1    0    2G  0 part 
+nvme0n5                     259:2    0    2G  0 disk 
+└─nvme0n5p1                 259:17   0    2G  0 part 
+  └─gr02-lv_stripe          254:1    0    4G  0 lvm  /mnt/vol2
+nvme0n4                     259:3    0    2G  0 disk 
+└─nvme0n4p1                 259:15   0    2G  0 part 
+  └─gr01-lv_linear          254:0    0    4G  0 lvm  /mnt/vol1
+nvme0n6                     259:4    0    2G  0 disk 
+└─nvme0n6p1                 259:18   0    2G  0 part 
+  └─gr02-lv_stripe          254:1    0    4G  0 lvm  /mnt/vol2
+nvme0n8                     259:5    0    2G  0 disk 
+└─nvme0n8p1                 259:20   0    2G  0 part 
+  ├─gr03-lv_mirror_rmeta_1  254:4    0    4M  0 lvm  
+  │ └─gr03-lv_mirror        254:6    0    1G  0 lvm  /mnt/vol3
+  └─gr03-lv_mirror_rimage_1 254:5    0    1G  0 lvm  
+    └─gr03-lv_mirror        254:6    0    1G  0 lvm  /mnt/vol3
+nvme0n9                     259:6    0    2G  0 disk 
+└─nvme0n9p1                 259:16   0    2G  0 part 
+  └─gr01-lv_linear          254:0    0    4G  0 lvm  /mnt/vol1
+nvme0n7                     259:7    0    2G  0 disk 
+└─nvme0n7p1                 259:19   0    2G  0 part 
+  ├─gr03-lv_mirror_rmeta_0  254:2    0    4M  0 lvm  
+  │ └─gr03-lv_mirror        254:6    0    1G  0 lvm  /mnt/vol3
+  └─gr03-lv_mirror_rimage_0 254:3    0    1G  0 lvm  
+    └─gr03-lv_mirror        254:6    0    1G  0 lvm  /mnt/vol3
+nvme0n3                     259:8    0    2G  0 disk 
+└─nvme0n3p1                 259:14   0    2G  0 part 
+  └─gr01-lv_linear          254:0    0    4G  0 lvm  /mnt/vol1
+nvme0n1                     259:9    0   20G  0 disk 
+├─nvme0n1p1                 259:10   0   16M  0 part 
+├─nvme0n1p2                 259:11   0  967M  0 part /boot/efi
+├─nvme0n1p3                 259:12   0   18G  0 part /
+└─nvme0n1p4                 259:13   0    1G  0 part [SWAP]
+
+=== lvs ===
+  LV        VG   Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  lv_linear gr01 -wi-ao---- 4,00g                                                    
+  lv_stripe gr02 -wi-ao---- 3,99g                                                    
+  lv_mirror gr03 rwi-aor--- 1,00g                                    100,00          
+
+=== df -h /mnt/vol1 ===
+Файловая система           Размер Использовано  Дост Использовано% Cмонтировано в
+/dev/mapper/gr01-lv_linear   3,9G         792K  3,7G            1% /mnt/vol1

@@ -1,0 +1,14 @@
+=== df -h ===
+Файловая система Размер Использовано  Дост Использовано% Cмонтировано в
+udev               933M            0  933M            0% /dev
+tmpfs              197M         656K  197M            1% /run
+/dev/nvme0n2p3      18G         5,1G   12G           31% /
+tmpfs              984M            0  984M            0% /dev/shm
+efivarfs           256K          39K  218K           16% /sys/firmware/efi/efivars
+tmpfs              5,0M            0  5,0M            0% /run/lock
+tmpfs              1,0M            0  1,0M            0% /run/credentials/systemd-journald.service
+tmpfs              984M            0  984M            0% /tmp
+/dev/nvme0n2p2     967M         9,6M  958M            1% /boot/efi
+tmpfs              1,0M            0  1,0M            0% /run/credentials/getty@tty1.service
+tmpfs              197M         8,0K  197M            1% /run/user/1000
+/dev/nvme0n1p1     974M         284K  906M            1% /mnt/disk1
