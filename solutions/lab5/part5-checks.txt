@@ -1,0 +1,54 @@
+
+=== Запущенные контейнеры WordPress и MySQL ===
+Команда: sudo docker ps
+CONTAINER ID   IMAGE           COMMAND                  CREATED          STATUS          PORTS                                     NAMES
+62b734770a76   my-ubuntu:1.0   "/bin/sh -c 'bash # …"   2 seconds ago    Up 1 second                                               lab5-art-16446-u2
+8d7193a6b768   my-ubuntu:1.0   "/bin/sh -c 'bash # …"   2 seconds ago    Up 1 second                                               lab5-art-16446-u1
+cd75bb3d3589   nginx           "/docker-entrypoint.…"   2 seconds ago    Up 1 second     0.0.0.0:8081->80/tcp, [::]:8081->80/tcp   lab5-art-16446-port
+72ddf5330a68   ubuntu:24.04    "sleep infinity"         2 seconds ago    Up 1 second                                               lab5-art-16446-bind
+67695fc2db10   ubuntu:24.04    "/bin/bash"              21 seconds ago   Up 20 seconds                                             lab5-art-16446-base
+8a4993eb6b1b   nginx           "/docker-entrypoint.…"   23 seconds ago   Up 22 seconds   80/tcp                                    lab5-art-16446-web3
+f57922c8978f   nginx           "/docker-entrypoint.…"   23 seconds ago   Up 22 seconds   80/tcp                                    lab5-art-16446-web2
+0c438c782134   ubuntu:24.04    "/bin/bash"              34 minutes ago   Up 34 minutes                                             lab5-art-base
+0e3732ab5f64   nginx           "/docker-entrypoint.…"   36 minutes ago   Up 36 minutes   80/tcp                                    lab5-art-web3
+82d0b07b0b04   nginx           "/docker-entrypoint.…"   36 minutes ago   Up 36 minutes   80/tcp                                    lab5-art-web2
+
+=== Ответ WordPress ===
+Команда: curl -I http://localhost:8080
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (7) Failed to connect to localhost port 8080 after 0 ms: Could not connect to server
+
+=== Статистика WordPress и MySQL ===
+Команда: sudo docker stats --no-stream wp_db wp_web
+Error response from daemon: No such container: wp_db
+Error response from daemon: No such container: wp_web
+
+=== Ограничения контейнеров: память и CPU ===
+Команда: sudo docker inspect --format \{\{.Name\}\}\ \|\ Memory=\{\{.HostConfig.Memory\}\}\ \|\ NanoCpus=\{\{.HostConfig.NanoCpus\}\} wp_db wp_web
+
+error: no such object: wp_db
+error: no such object: wp_web
+
+=== Права файлов окружения ===
+Команда: ls -l db.env wp.env
+-rw------- 1 student student  99 дек  6 15:17 db.env
+-rw------- 1 student student 111 дек  6 15:17 wp.env
+
+=== Содержимое env-файлов ===
+Файлы могут содержать пароли; содержимое записывается только после подтверждения.
+
+=== Содержимое db.env ===
+Команда: cat db.env
+MYSQL_ROOT_PASSWORD=Qwerty12
+MYSQL_DATABASE=wordpress
+MYSQL_USER=wordpress
+MYSQL_PASSWORD=Qwerty12
+
+=== Содержимое wp.env ===
+Команда: cat wp.env
+WORDPRESS_DB_HOST=wp_db
+WORDPRESS_DB_NAME=wordpress
+WORDPRESS_DB_USER=wordpress
+WORDPRESS_DB_PASSWORD=Qwerty12

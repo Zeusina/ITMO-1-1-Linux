@@ -1,0 +1,1 @@
+read -rp "Введите I AM SURE: " answer; if [ "$answer" = "I AM SURE" ]; then sudo docker ps -aq | xargs -r sudo docker rm -f; else echo "CANCELED"; fi
